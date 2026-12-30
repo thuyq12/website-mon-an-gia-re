@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ẩm thực miền Bắc</title>
+    <!-- Online -->
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script> 
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+   <style>
+     /* Card */
+     food-card {
+    border: 1px solid #ece6df;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .food-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.09);
+  }
+
+  .food-card-img-wrap {
+    aspect-ratio: 16 / 9.5;
+    background: #141414;
+    overflow: hidden;
+  }
+
+  .food-card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .food-badge {
+    display: inline-block;
+    background: #8a5a3c;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .food-card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #1f1f1f;
+    margin-bottom: 0.5rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .food-card-desc {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #7a7a7a;
+    margin-bottom: 0;
+    display: -webkit-box;
+    
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+/* Carousel */
+/* 1. Khung carousel: căn giữa giống thanh navbar (nếu muốn full màn hình thì xóa max-width và margin) */
+#carouselExampleIndicators {
+  max-width: 1540px;
+  margin: 16px auto;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* 2. Chiều cao từng slide */
+#carouselExampleIndicators .carousel-item {
+  height: 800px;
+}
+
+/* 3. Ảnh bên trong: phủ kín khung, không méo */
+#carouselExampleIndicators .carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* 4. Nút Prev / Next: thêm nền tối mờ để không bị chìm trên ảnh sáng */
+#carouselExampleIndicators .carousel-control-prev-icon,
+#carouselExampleIndicators .carousel-control-next-icon {
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background-size: 55%;
+}
+
+/* 5. Các vạch chỉ báo (indicators) phía dưới */
+#carouselExampleIndicators .carousel-indicators [data-bs-target] {
+  width: 12px;
+  height: 4px;
+  background-color: rgba(0, 0, 0, 0.45);
+  border: 0;
+}
+
+#carouselExampleIndicators .carousel-indicators .active {
+  width: 24px;
+  background-color: #ffffff;
+}
+
+/* 6. Responsive cho màn hình nhỏ */
+@media (max-width: 992px) {
+  #carouselExampleIndicators .carousel-item {
+    height: 360px;
+  }
+}
+
+@media (max-width: 576px) {
+  #carouselExampleIndicators .carousel-item {
+    height: 230px;
+  }
+}
+
+
+</style>
+</head>
+<body> 
+    <!-- nav -->
+   <div class="container-fluid"> 
+    <!-- Navbar -->
+    <header class="sticky-top bg-white border-bottom shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white py-2">
+          <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center py-0 gap-2" href="trangchu.html">
+                <img src="IMG/Logo.png"
+                     alt="Ẩm Thực Việt Nam"
+                     class="rounded-circle flex-shrink-0"
+                     style="width: 64px; height: 64px; object-fit: cover; mix-blend-mode: multiply;">
+                <span class="d-flex flex-column lh-1">
+                  <span class="fw-bold text-nowrap" style="color: #5C3A21; font-size: 2rem;">Cửu Long <span style="color: #B4691E;">Food</span></span>
+                  <small class="text-nowrap mt-1" style="color: #8C6239; font-size: 0.72rem;">Ẩm Thực Hội Tụ</small>
+                </span>
+              </a>
+            <!-- Nút menu trên điện thoại -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+      
+            <!-- Menu chính -->
+            <div class="collapse navbar-collapse" id="mainNavbar">
+              <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2 text-uppercase fw-semibold" style="font-size: 0.9rem;">
+                <li class="nav-item">
+                  <a class="nav-link active" aria-current="page" href="#" style="color: #efc076;">Trang chủ</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#" style="color: #301c07;">Giới thiệu</a>
+                </li>
+      
+                <!-- Dropdown Ẩm thực -->
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color: #301c07;">
+                    Ẩm thực
+                  </a>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item text-none" href="trangcon1.html">Ẩm thực miền Bắc</a></li>
+                    <li><a class="dropdown-item text-none" href="#">Ẩm thực miền Nam</a></li>
+                    <li><a class="dropdown-item text-none" href="#">Ẩm thực miền Tây</a></li>
+                    <li><a class="dropdown-item text-none" href="#">Ẩm thực miền Trung</a></li>
+                    <li><a class="dropdown-item text-none" href="#">Ẩm thực Tây Bắc</a></li>
+                    <li><a class="dropdown-item text-none" href="#">Ẩm thực Tây Nguyên</a></li>
+                  </ul>
+                </li>
+      
+                <li class="nav-item">
+                  <a class="nav-link" href="#" style="color: #301c07;">Bí Kiếp Nấu Ăn Ngon</a>
+                </li>
+                <!-- Form tìm kiếm -->
+                <li class="nav-item ms-lg-2 my-2 my-lg-0">
+                  <form class="d-flex" role="search">
+                    <input class="form-control form-control-sm rounded-pill me-1" type="search" placeholder="Search..." aria-label="Search" style="width: 150px;">
+                  </form>
+                </li>
+      
+                <!-- Nút Liên hệ ngay -->
+                <li class="nav-item ms-lg-2">
+                  <a href="#" class="btn btn-primary rounded-pill px-3 py-1 fw-semibold text-uppercase" style="font-size: 0.85rem;" >
+                    Liên hệ ngay
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </header>
+      
+<!-- nav -->
+ 
+<!-- Carousel  -->
+<div id="carouselExampleIndicators" class="carousel slide">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="IMGTrangCon/PHO1.webp" class="d-block w-100" alt="...">
+      </div>
+      <div class="carousel-item">
+        <img src="IMGTrangCon/buncha.webp" class="d-block w-100" alt="...">
+      </div>
+      <div class="carousel-item">
+        <img src="IMGTrangCon/com.webp" class="d-block w-100" alt="...">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+<!-- Carousel -->
+
+<h2 class="text-center"><span style="color: #7f441b;">Món Ăn Nhất Định Phải Thử</span></h2>
+
+<!-- Card Class -->
+<div class="container-fluid mt-2 pb-4">
+    <div class="row row-cols-1 row-cols-md-2 ">
+      <!-- Card 1 -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <a href="#" class="text-decoration-none d-block h-100">
+          <div class="card food-card h-100">
+            <div class="food-card-img-wrap">
+              <img src="IMGTrangCon/mamtom.jpg" alt="Đặc sản Hà Giang">
+            </div>
+            <div class="card-body p-3 p-md-4">
+              <span class="food-badge">Ẩm thực miền bắc</span>
+              <h5 class="food-card-title">Bún đậu mắm tôm</h5>
+              <p class="food-card-desc">Món ăn dân dã nhưng cực kỳ "gây nghiện" với phần mẹt đầy đặn gồm bún lá cắt miếng, đậu hũ rán giòn rụm, thịt chân giò luộc, chả cốm thơm dẻo, nem chua rán và dồi sụn. Linh hồn của món ăn là chén mắm tôm đánh bông với tắc (quất), đường, ớt và rưới thêm chút dầu nóng từ chảo rán đậu.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <!-- Card 2 -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <a href="#" class="text-decoration-none d-block h-100">
+          <div class="card food-card h-100">
+            <div class="food-card-img-wrap">
+              <img src="IMG/phobo.jpg" alt="Đặc sản Hà Giang">
+            </div>
+            <div class="card-body p-3 p-md-4">
+              <span class="food-badge">Ẩm thực miền Bắc</span>
+              <h5 class="food-card-title">Phở Hà Nội</h5>
+              <p class="food-card-desc">Biểu tượng ẩm thực kinh điển với phần nước dùng trong vắt, thơm lừng mùi quế hồi, gừng nướng và ngọt thanh từ xương bò hầm. Bánh phở mềm mượt, ăn kèm thịt bò tái, chín hoặc gầu giòn, rắc thêm hành hoa, ngò rí và chút tương ớt chưng. Người sành ăn thường gọi thêm đĩa quẩy nóng giòn để nhúng cùng nước dùng.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+         <!-- Card 3 -->
+           <div class="col-12 col-md-6 col-lg-3">
+            <a href="#" class="text-decoration-none d-block h-100">
+              <div class="card food-card h-100">
+                <div class="food-card-img-wrap">
+                  <img src="IMGTrangCon/chaca.jpg" alt="Đặc sản Hà Giang">
+                </div>
+                <div class="card-body p-3 p-md-4">
+                  <span class="food-badge">Ẩm thực miền bắc</span>
+                  <h5 class="food-card-title">Chả cá Lã Vọng</h5>
+                  <p class="food-card-desc">Món đặc sản lâu đời của Hà Thành, làm từ cá lăng ít xương thái miếng vuông, ướp nghệ, riềng, mẻ và mắm tôm rồi nướng sơ. Khi phục vụ, cá được đặt lên chảo nóng trên bếp tại bàn, đảo cùng rất nhiều thì là và hành hoa. Thưởng thức cùng bún tươi, lạc rang giòn và mắm tôm pha chanh ớt.</p>
+                </div>
+              </div>
+            </a>
+          </div>
+          <!-- Card 4 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <a href="#" class="text-decoration-none d-block h-100">
+              <div class="card food-card h-100">
+                <div class="food-card-img-wrap">
+                  <img src="IMGTrangCon/bunoc.jpg" alt="Đặc sản Hà Giang">
+                </div>
+                <div class="card-body p-3 p-md-4">
+                  <span class="food-badge">Ẩm thực miền bắc</span>
+                  <h5 class="food-card-title">Bún Ốc Nguội</h5>
+                  <p class="food-card-desc">Bún ốc nguội là một trong những món quà sáng – quà chiều tinh tế và "kén người" bậc nhất của ẩm thực Hà Nội xưa. Khác với bún ốc nóng có nước dùng đỏ au, bún ốc riêu hay bún ốc chuối đậu, món này giữ nguyên bát nước luộc ốc nguội (hoặc hơi mát) trong veo, chua thanh dịu nhẹ, để tôn lên độ giòn sần sật và vị ngọt tự nhiên của ốc.</p>
+                </div>
+              </div>
+            </a>
+          </div>
+          <!-- Dòng Card Dưới -->
+           <!-- Card 5 -->
+          <div class="col-12 col-md-6 col-lg-3 my-4">
+            <a href="#" class="text-decoration-none d-block h-100">
+              <div class="card food-card h-100">
+                <div class="food-card-img-wrap">
+                  <img src="IMGTrangCon/com2.jpg" alt="Đặc sản Hà Giang">
+                </div>
+                <div class="card-body p-3 p-md-4">
+                  <span class="food-badge">Ẩm thực miền bắc</span>
+                  <h5 class="food-card-title">Cốm Làng Vòng</h5>
+                  <p class="food-card-desc">Cốm làng Vòng là thức quà thu đặc trưng bậc nhất của Hà Nội, làm từ hạt lúa nếp cái hoa vàng non (độ sữa), rang và giã thủ công cho tới khi hạt cốm dẹt, mỏng, xanh ngọc và thơm ngát mùi lúa non. Khác với nhiều loại cốm làm nhanh bằng máy, cốm làng Vòng nổi tiếng nhờ độ dẻo bùi, hậu ngọt thanh và cách gói truyền thống trong lá sen (hoặc lá ráy) buộc bằng sợi rơm nếp.</p>
+                </div>
+              </div>
+            </a>
+          </div>    
+          <!-- Card 6 -->
+          <div class="col-12 col-md-6 col-lg-3 my-4">
+            <a href="#" class="text-decoration-none d-block h-100">
+              <div class="card food-card h-100">
+                <div class="food-card-img-wrap">
+                  <img src="IMG/buncha.jpg" alt="Đặc sản Hà Giang">
+                </div>
+                <div class="card-body p-3 p-md-4">
+                  <span class="food-badge">Ẩm thực miền Bắc</span>
+                  <h5 class="food-card-title">Bún chả Hà Nội</h5>
+                  <p class="food-card-desc">Sự kết hợp hoàn hảo giữa thịt ba chỉ thái mỏng và chả băm viên được ướp gia vị đậm đà, nướng xém cạnh trên than hoa cho thơm lừng. Chả được thả trong bát nước mắm chua ngọt ấm nóng cùng đu đủ xanh và cà rốt ngâm giòn. Khi ăn, gắp từng đũa bún rối trắng tinh nhúng vào bát nước chấm kèm rau sống tươi mát.</p>
+                </div>
+              </div>
+            </a>
+          </div>
+          <!-- Card 7 -->
+          <div class="col-12 col-md-6 col-lg-3 my-4">
+            <a href="#" class="text-decoration-none d-block h-100">
+              <div class="card food-card h-100">
+                <div class="food-card-img-wrap">
+                  <img src="IMG/miquang.jpg" alt="Đặc sản Hà Giang">
+                </div>
+                <div class="card-body p-3 p-md-4">
+                  <span class="food-badge">Ẩm thực miền bắc</span>
+                  <h5 class="food-card-title">Bún Thang</h5>
+                  <p class="food-card-desc">Bún thang là một trong những món ăn cầu kỳ và mang tính "nghệ thuật sắp đặt" bậc nhất của ẩm thực Hà Nội. Dù chỉ là một bát bún nước dùng trong, bún thang hội tụ đủ màu sắc, độ giòn – mềm – bùi – thanh và thường được ví như bức tranh thu nhỏ của mâm cỗ Tràng An xưa (nhiều người còn gắn nguồn gốc món này với thói quen tận dụng đồ ăn thừa sau Tết, dù các tài liệu ẩm thực nhìn nhận đây là sự nâng tầm có chủ đích của người Hà Nội).</p>
+                </div>
+              </div>
+            </a>
+          </div>    
+          <!-- Card 8 -->
+          <div class="col-12 col-md-6 col-lg-3 my-4">
+            <a href="#" class="text-decoration-none d-block h-100">
+              <div class="card food-card h-100">
+                <div class="food-card-img-wrap">
+                  <img src="IMGTrangCon/nem.jpg" alt="Đặc sản Hà Giang">
+                </div>
+                <div class="card-body p-3 p-md-4">
+                  <span class="food-badge">Ẩm thực miền bắc</span>
+                  <h5 class="food-card-title">Nem chua</h5>
+                  <p class="food-card-desc">Nem chua là món thịt lên men tự nhiên rất đặc trưng của ẩm thực Việt Nam — nổi tiếng nhất ở Thanh Hóa, đồng thời có nhiều biến thể theo vùng (từ nem sống gói lá chuối, nem nướng đến nem chua rán). Điểm thú vị là dù dùng chung tên gọi, trải nghiệm giữa nem lên men truyền thống và nem chua rán lại khác nhau gần như hoàn toàn.</p>
+                </div>
+              </div>
+            </a>
+          </div>    

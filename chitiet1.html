@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lẩu Mắm-Miền Tây</title>
+    <!-- Online -->
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script> 
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+  <style>
+    /* Head */
+
+    /* Lau Mam */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #FAF7F2;
+      color: #2B2118;
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+    }
+    .card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid #EAE2D7;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(43, 33, 24, 0.07);
+    }
+    .card img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+      background: #EAE2D7;
+    }
+    .body {
+      padding: 24px;
+    }
+    .tag {
+      display: inline-block;
+      background: #7A4B2A;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+    }
+    p {
+      margin: 0 0 18px;
+      color: #463A30;
+    }
+    h2 {
+      margin: 20px 0 8px;
+      font-size: 18px;
+      color: #5C371E;
+    }
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+    <!-- nav -->
+   <div class="container-fluid"> 
+    <!-- Navbar -->
+    <header class="sticky-top bg-white border-bottom shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white py-2">
+          <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center py-0 gap-2" href="trangchu.html">
+                <img src="IMG/Logo.png"
+                     alt="Ẩm Thực Việt Nam"
+                     class="rounded-circle flex-shrink-0"
+                     style="width: 64px; height: 64px; object-fit: cover; mix-blend-mode: multiply;">
+                <span class="d-flex flex-column lh-1">
+                  <span class="fw-bold text-nowrap" style="color: #5C3A21; font-size: 2rem;">Cửu Long <span style="color: #B4691E;">Food</span></span>
+                  <small class="text-nowrap mt-1" style="color: #8C6239; font-size: 0.72rem;">Ẩm Thực Hội Tụ</small>
+                </span>
+              </a>
+            <!-- Nút menu trên điện thoại -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+      
+            <!-- Menu chính -->
+            <div class="collapse navbar-collapse" id="mainNavbar">
+              <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2 text-uppercase fw-semibold" style="font-size: 0.9rem;">
+                <li class="nav-item">
+                  <a class="nav-link active" aria-current="page" href="trangchu.html" style="color: #efc076;">Trang chủ</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#" style="color: #301c07;">Giới thiệu</a>
+                </li>
+      
+                <!-- Dropdown Ẩm thực -->
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color: #301c07;">
+                    Ẩm thực
+                  </a>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item text-none" href="trangcon1.html">Ẩm thực miền Bắc</a></li>
+                    <li><a class="dropdown-item text-none" href="#">Ẩm thực miền Nam</a></li>
+                    <li><a class="dropdown-item text-none" href="#">Ẩm thực miền Tây</a></li>
+                    <li><a class="dropdown-item text-none" href="#">Ẩm thực miền Trung</a></li>
+                    <li><a class="dropdown-item text-none" href="#">Ẩm thực Tây Bắc</a></li>
+                    <li><a class="dropdown-item text-none" href="#">Ẩm thực Tây Nguyên</a></li>
+                  </ul>
+                </li>
+      
+                <li class="nav-item">
+                  <a class="nav-link" href="#" style="color: #301c07;">Bí Kiếp Nấu Ăn Ngon</a>
+                </li>
+                <!-- Form tìm kiếm -->
+                <li class="nav-item ms-lg-2 my-2 my-lg-0">
+                  <form class="d-flex" role="search">
+                    <input class="form-control form-control-sm rounded-pill me-1" type="search" placeholder="Search..." aria-label="Search" style="width: 150px;">
+                  </form>
+                </li>
+      
+                <!-- Nút Liên hệ ngay -->
+                <li class="nav-item ms-lg-2">
+                  <a href="#" class="btn btn-primary rounded-pill px-3 py-1 fw-semibold text-uppercase" style="font-size: 0.85rem;" >
+                    Liên hệ ngay
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </header>
+<!-- nav -->
+  <article class="card my-4">
+    <img src="IMGTrangCon/laumam.jpg" alt="Lẩu Mắm miền Tây" />
+    <div class="body">
+      <span class="tag">ẨM THỰC MIỀN TÂY</span>
+      <h1>Lẩu Mắm</h1>
+      <p>
+        Lẩu mắm là biểu tượng ẩm thực miền Tây, kết hợp mùi thơm nồng đặc trưng của mắm cá linh, cá sặc hòa cùng nước dừa tươi, sả băm và cà tím. Khi ăn, người ta nhúng thêm thịt ba rọi, tôm, mực, cá hú và hàng chục loại rau đồng xanh mướt. Nếu đi đúng mùa nước nổi, lẩu cá linh bông điên điển chua thanh, béo ngọt lại là lựa chọn không thể bỏ qua.
+      </p>
+
+      <h2>Nguyên liệu chính</h2>
+      <ul>
+        <li>Mắm cá linh, mắm cá sặc, nước dừa tươi, sả băm, tỏi ớt</li>
+        <li>Thịt ba rọi, cá hú, tôm, mực</li>
+        <li>Cà tím, rau đồng (nhút, muống, kèo nèo, bông điên điển), bún tươi</li>
+      </ul>
+
+      <h2>Cách nấu nhanh</h2>
+      <ol>
+        <li>Nấu rã mắm với nước lọc rồi lọc qua rây bỏ xương.</li>
+        <li>Phi sả tỏi, đổ nước cốt mắm và nước dừa vào, nêm gia vị vừa ăn.</li>
+        <li>Thả cà tím và cá hú vào nồi, dọn kèm thịt hải sản, rau đồng và bún.</li>
+      </ol>
+    </div>
+  </article>
+</body>
+</html>
